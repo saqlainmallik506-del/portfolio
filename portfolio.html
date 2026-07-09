@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Syed Saqlain | Portfolio</title>
+  <meta name="description" content="Portfolio of Syed Saqlain - GM Institute of Technology student (6th sem). Certificates and projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#e7eefc;
+      --muted:#a9b7d6;
+      --primary:#6ee7ff;
+      --primary2:#7c5cff;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.35), transparent 60%),
+                  radial-gradient(1000px 500px at 90% 10%, rgba(110,231,255,.25), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1100px, 92vw); margin:0 auto; }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .logo{
+      width:40px; height:40px;
+      border-radius:12px;
+      background: linear-gradient(135deg, var(--primary2), var(--primary));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(124,92,255,.25);
+      display:grid; place-items:center;
+      font-weight:700;
+    }
+
+    .brand strong{ font-size:14px; display:block; letter-spacing:.2px; }
+    .brand span{ font-size:12px; color:var(--muted); display:block; }
+
+    nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:18px; }
+    nav a{
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid transparent;
+      transition: .2s ease;
+    }
+    nav a:hover{
+      color:var(--text);
+      border-color: var(--border);
+      background: rgba(255,255,255,.03);
+    }
+
+    .hero{ padding:56px 0 22px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .headline{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:26px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(110,231,255,.10);
+      border:1px solid rgba(110,231,255,.25);
+      color: var(--primary);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 3.3vw, 44px);
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+
+    .lead{ color:var(--muted); font-size:16px; margin:0 0 18px; max-width:60ch; }
+    .cta-row{ display:flex; flex-wrap:wrap; gap:12px; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:700;
+      transition:.2s ease;
+      cursor:pointer;
+    }
+
+    .btn.primary{
+      border-color: rgba(110,231,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(110,231,255,.22));
+    }
+
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.22); }
+
+    .side-card{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-photo-wrap{
+      display:flex;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+
+    .profile-photo{
+      width:110px;
+      height:110px;
+      border-radius:28px;
+      object-fit:cover;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      background: rgba(255,255,255,.05);
+    }
+
+    .side-card h3{
+      margin:0 0 8px;
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+
+    .stats{ display:grid; gap:12px; }
+    .stat{
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      background: rgba(255,255,255,.02);
+    }
+    .stat strong{ display:block; font-size:18px; }
+    .stat span{ color:var(--muted); font-size:13px; }
+
+    main{ padding: 0 0 56px; }
+    .section{ margin-top:24px; }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:14px;
+      margin: 26px 0 12px;
+    }
+
+    .section-head h2{ margin:0; font-size:18px; letter-spacing:.2px; }
+    .section-head p{ margin:0; color:var(--muted); font-size:13px; }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .card{
+      grid-column: span 4;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:16px;
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+      min-height: 165px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .card .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .tag{
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.3px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(255,255,255,.02);
+      white-space:nowrap;
+    }
+
+    .card h3{ margin:0; font-size:16px; }
+    .card p{ margin:0; color:var(--muted); font-size:13.5px; }
+    .card ul{ margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; }
+
+    .card .bottom{
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .muted{ color:var(--muted); font-size:13px; }
+
+    .link{
+      font-weight:800;
+      font-size:13px;
+      color: var(--primary);
+      border:1px solid rgba(110,231,255,.25);
+      background: rgba(110,231,255,.08);
+      padding:10px 12px;
+      border-radius: 14px;
+      transition:.2s ease;
+    }
+    .link:hover{ border-color: rgba(110,231,255,.45); transform: translateY(-1px); }
+
+    footer{
+      border-top:1px solid var(--border);
+      padding:22px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .card{ grid-column: span 6; }
+      nav ul{ gap:10px; }
+    }
+
+    @media (max-width: 560px){
+      nav ul{ display:none; }
+      .card{ grid-column: span 12; }
+      .profile-photo{ width:96px; height:96px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="Brand">
+          <div class="logo">S</div>
+          <div>
+            <strong>Syed Saqlain</strong>
+            <span>GM Institute of Technology • 6th Sem</span>
+          </div>
+        </div>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="headline">
+          <div class="pill">Available for internships • Building real-world projects</div>
+          <h1>Portfolio showcasing <span style="color:var(--primary)">Certificates</span> & <span style="color:var(--primary)">Projects</span>.</h1>
+          <p class="lead">Hi, I’m Syed Saqlain — GM Institute of Technology student currently in 6th sem. This page highlights my key certifications and selected projects.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">View Projects →</a>
+            <a class="btn" href="#certificates">View Certificates →</a>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-label="Quick facts">
+          <div class="profile-photo-wrap">
+            <img class="profile-photo" src="https://source.unsplash.com/random/240x240?student,portrait" alt="Syed Saqlain" loading="lazy" />
+          </div>
+          <h3>Quick Facts</h3>
+          <div class="stats">
+            <div class="stat"><strong>6th Sem</strong><span>GM Institute of Technology</span></div>
+            <div class="stat"><strong>Hands-on</strong><span>Projects & learning</span></div>
+            <div class="stat"><strong>Responsive</strong><span>Looks great on mobile</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" id="certificates">
+        <div class="section-head">
+          <div>
+            <h2>Certificates</h2>
+            <p>Links provided from your Microsoft achievements.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="top">
+              <span class="tag">Certificate #1</span>
+              <span class="muted">Issued: —</span>
+            </div>
+            <h3>Introduction to natural language processing concepts</h3>
+            <p>Issuer: — • Short description about what you learned.</p>
+            <div class="bottom">
+              <span class="muted">Credential ID: —</span>
+              <a class="link" href="https://learn.microsoft.com/api/achievements/share/en-in/syedsaqlain-4190/JHWA57YT?sharingId=8233BC33409F32E3" target="_blank" rel="noopener noreferrer">View</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="top">
+              <span class="tag">Certificate #2</span>
+              <span class="muted">Issued: —</span>
+            </div>
+            <h3>Introduction to generetive AI and agents</h3>
+            <p>Issuer: — • Short description about what you learned.</p>
+            <div class="bottom">
+              <span class="muted">Credential ID: —</span>
+              <a class="link" href="https://learn.microsoft.com/api/achievements/share/en-in/syedsaqlain-4190/FE4TFNNX?sharingId=8233BC33409F32E3" target="_blank" rel="noopener noreferrer">View</a>
+            </div>
+          </article>
+
+          
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div>
+            <h2>Projects</h2>
+            <p>Project details are placeholders. All project links point to your GitHub profile.</p>
+          </div>
+        </div>
+
+        
+          </article>
+
+          <article class="card">
+            <div class="top">
+              <span class="tag">Project</span>
+              <span class="muted">2024</span>
+            </div>
+            <h3>AI TRIP PLANNER</h3>
+            <ul>
+              
+              <li>Outcome:link to REPOS</li>
+            </ul>
+            <div class="bottom">
+              <span class="muted">Tech: —</span>
+              <a class="link" href="https://github.com/saqlainmallik506-del/AI-Trip-Planner" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="top">
+              <span class="tag">Project</span>
+              <span class="muted">2023</span>
+            </div>
+            <h3>EMAIL PHISHING DETECTION</h3>
+            <ul>
+              
+              <li>Outcome:link to REPOS</li>
+            </ul>
+            <div class="bottom">
+              <span class="muted">Tech: —</span>
+              <a class="link" href="https://github.com/saqlainmallik506-del/Email-Phishing-Detection" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+            <p>Short intro for visitors.</p>
+          </div>
+        </div>
+
+        
+            <h3>Syed Saqlain</h3>
+            <p>I’m a 6th semester engineering student at GM Institute of Technology, interested in software development. I enjoy building web applications and learning through practical projects.</p>
+            <p class="muted" style="margin-top:6px;">
+               <br/>
+              • Email: saqlainmallik506@gmail.com <br/>
+              • GitHub: https://github.com/saqlainmallik506-del <br/>
+              
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Syed Saqlain • </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
